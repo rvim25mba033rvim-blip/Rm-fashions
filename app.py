@@ -10,10 +10,6 @@ from email.mime.multipart import MIMEMultipart
 # We explicitly tell Flask where the templates are
 app = Flask(__name__, template_folder='templates', static_folder='static')
 
-# Vercel needs the 'app' object to be available at the top level
-# This variable name is used by Vercel's Python builder
-app = app 
-
 # --- Email Configuration ---
 # REMEMBER: You must set these or use environment variables in Vercel
 EMAIL_ADDRESS = os.environ.get('EMAIL_ADDRESS', 'your_email@gmail.com')
@@ -26,27 +22,15 @@ API_KEY = os.environ.get('API_KEY', '')
 # --- Web Page Routes ---
 @app.route('/')
 def index():
-    return render_template('rm_fashion_website.html')
+    return render_template('index.html')
 
 @app.route('/product')
 def product():
-    return render_template('product_page.html')
+    return render_template('product.html')
 
 @app.route('/cart')
 def cart():
-    return render_template('cart.html')
-    
-@app.route('/outfit_builder')
-def outfit_builder():
-    return render_template('outfit_builder.html')
-
-@app.route('/order_success')
-def order_success():
-    return render_template('order_success.html')
-
-@app.route('/track_order')
-def track_order():
-    return render_template('track_order.html')
+    return render_template('checkout.html')
 
 @app.route('/checkout')
 def checkout():
